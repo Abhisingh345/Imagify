@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagify 🎨✨ AI Image Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-globes">
+    <div class="globe globe-1"></div>
+    <div class="globe globe-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text">Imagify<span class="logo-badge">AI</span></span>
+      </div>
+      <div class="nav-actions">
+        <div id="userInfo" class="user-info hidden">
+          <span id="userEmailTag" class="user-email"></span>
+          <button id="logoutBtn" class="btn-secondary">Logout</button>
+        </div>
+        <button id="loginNavBtn" class="btn-primary">Sign In / Register</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="main-content">
+      <div class="hero-section">
+        <h1 class="hero-title">Turn Your Words into <span class="gradient-text">Stunning AI Art</span></h1>
+        <p class="hero-subtitle">Generate high-quality AI images instantly with secure OTP verification & rate-limiting protection.</p>
+      </div>
+
+      <!-- Generator Workspace -->
+      <section class="generator-card glass-panel">
+        <div class="input-group">
+          <input type="text" id="promptInput" placeholder="Describe the image you want to generate (e.g. A futuristic cyberpunk cat wearing neon goggles)..." />
+          <button id="generateBtn" class="btn-gradient">
+            <span class="btn-text">Generate Image</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </div>
+
+        <!-- Style Selector -->
+        <div class="style-presets">
+          <span class="preset-label">Art Style:</span>
+          <button class="preset-chip active" data-style="photorealistic">📸 Photorealistic</button>
+          <button class="preset-chip" data-style="cyberpunk">🌆 Cyberpunk</button>
+          <button class="preset-chip" data-style="anime">🌸 Anime</button>
+          <button class="preset-chip" data-style="digital_art">🎨 Digital Art</button>
+          <button class="preset-chip" data-style="cinematic">🎬 Cinematic</button>
+        </div>
+
+        <!-- Status / Error Banner -->
+        <div id="statusMessage" class="status-banner hidden"></div>
+      </section>
+
+      <!-- Output Workspace -->
+      <section class="output-workspace">
+        <div id="placeholderState" class="placeholder-box glass-panel">
+          <div class="sparkle-icon">✨</div>
+          <h3>Your AI Masterpiece Will Appear Here</h3>
+          <p>Type a prompt above and click generate to create artwork.</p>
+        </div>
+
+        <div id="resultState" class="result-box glass-panel hidden">
+          <div class="image-wrapper">
+            <img id="generatedImage" src="" alt="Generated AI Artwork" />
+            <div id="imageOverlay" class="image-overlay hidden">
+              <div class="spinner"></div>
+              <p>Generating artwork with AI...</p>
+            </div>
+          </div>
+          <div class="result-details">
+            <p id="resultPrompt" class="result-prompt"></p>
+            <div class="action-buttons">
+              <a id="downloadBtn" target="_blank" download="imagify-ai.jpg" class="btn-secondary">⬇️ Download High-Res</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- OTP Modal -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <button id="closeModalBtn" class="modal-close">&times;</button>
+      
+      <!-- Step 1: Send OTP -->
+      <div id="otpStep1" class="otp-step">
+        <h2>🔐 Secure Sign In</h2>
+        <p>Enter your email to receive a One-Time Password (OTP).</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="emailInput" placeholder="name@example.com" />
+        </div>
+        <button id="sendOtpBtn" class="btn-gradient full-width">Send OTP Code</button>
+      </div>
+
+      <!-- Step 2: Verify OTP -->
+      <div id="otpStep2" class="otp-step hidden">
+        <h2>🔑 Enter OTP Code</h2>
+        <p>We sent a 6-digit OTP code to <strong id="sentEmailTarget"></strong>.</p>
+        
+        <div id="demoOtpAlert" class="demo-alert hidden"></div>
+
+        <div class="form-group">
+          <label>6-Digit OTP</label>
+          <input type="text" id="otpInput" placeholder="123456" maxlength="6" />
+        </div>
+        <button id="verifyOtpBtn" class="btn-gradient full-width">Verify & Continue</button>
+        <p class="modal-footer-text"><a href="#" id="resendOtpLink">Resend OTP</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
